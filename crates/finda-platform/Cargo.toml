@@ -1,0 +1,13 @@
+[package]
+name = "finda-platform"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+finda-core.workspace = true
+dirs.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

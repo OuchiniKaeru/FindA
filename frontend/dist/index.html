@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FindA</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="titlebar">
+        <div class="brand">FindA <span class="tag">2.0</span></div>
+        <div class="header-actions">
+          <button id="index-btn" type="button">Index</button>
+          <button id="settings-btn" type="button">Settings</button>
+        </div>
+      </header>
+
+      <div class="search-bar">
+        <input id="query" type="text" placeholder="Search files and folders... (AND / OR)" autocomplete="off" autofocus />
+        <select id="mode" aria-label="search mode">
+          <option value="auto">Auto</option>
+          <option value="index">Index</option>
+          <option value="live">Live</option>
+        </select>
+        <select id="type" aria-label="file type">
+          <option value="all">All</option>
+          <option value="file">Files</option>
+          <option value="directory">Folders</option>
+        </select>
+        <input id="extension" type="text" placeholder="ext" aria-label="extension" />
+        <label class="search-content" title="Search file contents"><input id="content" type="checkbox" /> Contents</label>
+        <input id="root" type="text" placeholder="root (live mode)" aria-label="root" />
+        <select id="limit" aria-label="limit">
+          <option value="100">100</option>
+          <option value="500">500</option>
+          <option value="1000">1000</option>
+        </select>
+      </div>
+
+      <div class="results-wrap">
+        <table id="results">
+          <thead>
+            <tr>
+              <th data-sort="name" class="sortable">Name</th>
+              <th data-sort="path" class="sortable">Path</th>
+              <th data-sort="size" class="sortable">Size</th>
+              <th data-sort="modified_at" class="sortable">Modified</th>
+            </tr>
+          </thead>
+          <tbody id="results-body"></tbody>
+        </table>
+      </div>
+
+      <footer class="statusbar">
+        <span id="status-count">0 results</span>
+        <span id="status-mode">Index Ready</span>
+        <span id="status-time">0 ms</span>
+      </footer>
+    </div>
+
+    <div id="context-menu" class="context-menu hidden">
+      <button data-action="open">Open file</button>
+      <button data-action="reveal">Open parent folder</button>
+      <button data-action="copy">Copy path</button>
+      <button data-action="verify">Verify existence</button>
+    </div>
+
+    <div id="settings-panel" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header"><h2>Settings</h2><button class="close" data-close="settings-panel">×</button></div>
+        <label>Roots (one per line)<textarea id="cfg-roots" rows="4"></textarea></label>
+        <label>Exclude folders (comma separated)<input id="cfg-exclude-folders" type="text" /></label>
+        <label>Exclude patterns (comma separated)<input id="cfg-exclude-patterns" type="text" /></label>
+        <label class="check"><input id="cfg-hidden" type="checkbox" /> Include hidden files</label>
+        <label class="check"><input id="cfg-watch" type="checkbox" /> Auto watch</label>
+        <label class="check"><input id="cfg-startup" type="checkbox" /> Run index update on startup</label>
+        <label class="check"><input id="cfg-tray" type="checkbox" /> Stay in tray</label>
+        <label>Integrity check interval (hours)<input id="cfg-integrity" type="number" min="0" /></label>
+        <label>Scan parallelism (0 = auto)<input id="cfg-parallelism" type="number" min="0" /></label>
+        <label>Search debounce (ms)<input id="cfg-debounce" type="number" min="50" /></label>
+        <label class="check"><input id="cfg-content" type="checkbox" /> Index file contents (UTF-8 text)</label>
+        <label>Max content size per file (bytes)<input id="cfg-content-max" type="number" min="0" /></label>
+        <div class="modal-actions">
+          <button id="settings-save" type="button">Save</button>
+          <button class="close" data-close="settings-panel" type="button">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="index-panel" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header"><h2>Index management</h2><button class="close" data-close="index-panel">×</button></div>
+        <div class="index-actions">
+          <button id="idx-build" type="button">Build</button>
+          <button id="idx-update" type="button">Update</button>
+          <button id="idx-rebuild" type="button">Rebuild</button>
+        </div>
+        <div id="index-progress" class="progress hidden">Working...</div>
+        <pre id="index-info">Loading...</pre>
+        <div class="modal-actions"><button class="close" data-close="index-panel" type="button">Close</button></div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

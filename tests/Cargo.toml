@@ -1,0 +1,36 @@
+[package]
+name = "finda-tests"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+path = "common/mod.rs"
+
+[[test]]
+name = "search_tests"
+path = "search_tests.rs"
+
+[[test]]
+name = "index_tests"
+path = "index_tests.rs"
+
+[[test]]
+name = "watcher_tests"
+path = "watcher_tests.rs"
+
+[[test]]
+name = "cli_tests"
+path = "cli_tests.rs"
+
+[[test]]
+name = "content_tests"
+path = "content_tests.rs"
+
+[dependencies]
+finda-core.workspace = true
+finda-storage.workspace = true
+finda-platform.workspace = true
+tempfile.workspace = true
+serde_json.workspace = true
